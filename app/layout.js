@@ -1,9 +1,14 @@
 import "./globals.css";
+import logoImage from "./public/logo.webp";
 
 const siteUrl = "https://sharjeeltariq.com";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: [{ url: logoImage.src, type: "image/webp" }],
+    apple: [{ url: logoImage.src, type: "image/webp" }],
+  },
   title: {
     default: "Sharjeel Tariq | Full-Stack Developer, AI Engineer & SEO Specialist",
     template: "%s | Sharjeel Tariq",
