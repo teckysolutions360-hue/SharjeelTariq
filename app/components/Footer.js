@@ -10,6 +10,9 @@ export default function Footer() {
         <div className="footer-brand">
           <a className="footer-logo" href="#top" aria-label="Sharjeel Tariq home">
             <Image src={logoImage} alt="Sharjeel Tariq" width={180} height={58} />
+            <span className="brand-name" aria-hidden="true">
+              Sharjeel <em>Tariq</em>
+            </span>
           </a>
           <p>Building premium digital experiences with thoughtful design, reliable engineering, and practical AI.</p>
           <a className="footer-email" href="mailto:teckysolutions360@gmail.com">teckysolutions360@gmail.com</a>

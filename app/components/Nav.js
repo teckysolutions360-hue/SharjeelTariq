@@ -7,6 +7,9 @@ export default function Nav() {
       <div className="wrap nav-inner">
         <a className="logo" href="#top" aria-label="Sharjeel Tariq home">
           <Image src={logoImage} alt="Sharjeel Tariq" width={150} height={48} priority />
+          <span className="brand-name" aria-hidden="true">
+            Sharjeel <em>Tariq</em>
+          </span>
         </a>
         <div className="nav-links nav-mobile-hide">
           <a href="#about">About</a>
