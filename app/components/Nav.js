@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 "use client";
 
 import { useEffect, useState } from "react";
@@ -77,11 +78,22 @@ export default function Nav() {
     <nav className="nav" aria-label="Primary navigation">
       <div className="wrap nav-inner">
         <a className="logo" href="#top" aria-label="Sharjeel Tariq home" onClick={closeMenu}>
+=======
+import Image from "next/image";
+import logoImage from "../public/logo.webp";
+
+export default function Nav() {
+  return (
+    <nav className="nav">
+      <div className="wrap nav-inner">
+        <a className="logo" href="#top" aria-label="Sharjeel Tariq home">
+>>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
           <Image src={logoImage} alt="Sharjeel Tariq" width={150} height={48} priority />
           <span className="brand-name" aria-hidden="true">
             Sharjeel <em>Tariq</em>
           </span>
         </a>
+<<<<<<< HEAD
         <div className={`nav-links${menuOpen ? " nav-links-open" : ""}`} id="primary-navigation">
           {NAV_LINKS.map(({ id, label }) => (
             <a
@@ -139,6 +151,18 @@ export default function Nav() {
             </svg>
           </button>
         </div>
+=======
+        <div className="nav-links nav-mobile-hide">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a href="#contact" className="nav-cta">
+          Let&apos;s talk →
+        </a>
+>>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
       </div>
     </nav>
   );

@@ -25,9 +25,15 @@ export default function TeamBanner() {
           </div>
 
           <div className="team-copy team-copy-right">
+<<<<<<< HEAD
             <span className="team-kicker">A practical approach</span>
             <h2>Designed with care. <strong>Built to ship.</strong></h2>
             <p>A considered mix of product design, engineering, and AI automation—shaped around your business goals.</p>
+=======
+            <span className="team-kicker">Our expertise</span>
+            <h2>Professional Sharjeel <strong>Team</strong></h2>
+            <p>A dedicated squad of designers, developers, and AI specialists ready to bring your vision to life.</p>
+>>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
             <ul>
               <li>Full-Stack Development</li>
               <li>AI &amp; Automation</li>

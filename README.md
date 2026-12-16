@@ -23,6 +23,7 @@ Push this folder to GitHub and import it into Vercel (or Netlify), or run `verce
 - Social links (GitHub, LinkedIn, Upwork, Fiverr) in `app/components/Contact.js`
 - Real project case studies in `app/components/Projects.js` (currently placeholders)
 - Double-check the AI school name in `app/components/Education.js` — spelled "Shearian AI School" based on what you provided; correct it if that's not the exact name
+<<<<<<< HEAD
 
 ## Portfolio assistant
 
@@ -79,3 +80,5 @@ The script requests only Calendar event and free/busy access and never writes th
 ### Maintaining portfolio knowledge
 
 Update `backend/app/data/portfolio.json` when the portfolio changes. Only listed project URLs are rendered as project links; external inspiration URLs are displayed separately as references. Keep private lead and conversation data in the backend database, never in the public frontend bundle.
+=======
+>>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a

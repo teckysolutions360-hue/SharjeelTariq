@@ -11,8 +11,12 @@
   "dependencies": {
     "next": "16.3.1",
     "react": "^19.0.0",
+<<<<<<< HEAD
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"
+=======
+    "react-dom": "^19.0.0"
+>>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
   }
 }
