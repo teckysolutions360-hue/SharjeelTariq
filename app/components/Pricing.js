@@ -1,6 +1,5 @@
 const plans = [
   {
-<<<<<<< HEAD
     name: "Landing Page",
     price: "Under PKR 10,000",
     suffix: "/ Project",
@@ -14,10 +13,6 @@ const plans = [
   {
     name: "Custom Website",
     price: "PKR 15,000–20,000",
-=======
-    name: "Custom Website",
-    price: "$100",
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
     suffix: "/ Project",
     features: [
       "Custom Web Design",
@@ -32,11 +27,7 @@ const plans = [
   },
   {
     name: "SaaS Development",
-<<<<<<< HEAD
     price: "PKR 25,000",
-=======
-    price: "$1000",
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
     suffix: "/ Project",
     featured: true,
     features: [

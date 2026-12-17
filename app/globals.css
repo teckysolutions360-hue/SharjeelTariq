@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-=======
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
-
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
 :root {
   --bg: #ffffff;
   --panel: #ffffff;
@@ -1468,7 +1463,6 @@ h1, h2, h3, h4 {
   }
 }
 
-<<<<<<< HEAD
 /* ---------- Portfolio assistant ---------- */
 .portfolio-assistant-root {
   position: relative;
@@ -2166,8 +2160,6 @@ h1, h2, h3, h4 {
   }
 }
 
-=======
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
 /* ---------- Pricing ---------- */
 .pricing-section {
   background: #fafafa;
@@ -2532,7 +2524,6 @@ h1, h2, h3, h4 {
   }
 }
 
-<<<<<<< HEAD
 /* Refined portfolio system */
 :root {
   --bg: #f8f7f4;
@@ -3637,8 +3628,6 @@ button {
   }
 }
 
-=======
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
 @media (max-width: 900px) {
   .pricing-grid {
     grid-template-columns: 1fr;
@@ -4079,7 +4068,6 @@ button {
     padding: 24px;
   }
 }
-<<<<<<< HEAD
 
 .pricing-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4844,5 +4832,3 @@ html[data-theme="dark"] .pricing-start span {
   background: var(--panel-2);
   color: var(--text);
 }
-=======
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a

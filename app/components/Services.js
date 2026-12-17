@@ -33,7 +33,6 @@ const services = [
   },
 ];
 
-<<<<<<< HEAD
 const iconPaths = [
   "M8 6 3 12l5 6M16 6l5 6-5 6",
   "M4 5h16v14H4zM4 10h16M9 10v9",
@@ -54,9 +53,6 @@ function ServiceIcon({ path, index }) {
     </span>
   );
 }
-=======
-const icons = ["</>", "o", "AI", "SEO", "*", "S", "M", "↗"];
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
 
 export default function Services() {
   return (
@@ -69,11 +65,7 @@ export default function Services() {
         <div className="service-grid">
           {services.map((s, i) => (
             <div className="service-card" key={s.title}>
-<<<<<<< HEAD
               <ServiceIcon path={iconPaths[i]} index={i} />
-=======
-              <span className={`service-icon ${i % 2 ? "service-icon-dark" : ""}`}>{icons[i]}</span>
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
               <a className="service-cta" href="https://wa.me/923259579107" target="_blank" rel="noreferrer">

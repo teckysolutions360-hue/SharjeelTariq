@@ -23,10 +23,7 @@ export default function Footer() {
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#services">Services</a>
-<<<<<<< HEAD
           <a href="#ai-lab">AI Lab</a>
-=======
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
           <a href="#work">Projects</a>
         </div>
 
@@ -43,10 +40,7 @@ export default function Footer() {
           <a href="https://wa.me/923259579107" target="_blank" rel="noreferrer">+92 325 9579107</a>
           <a href="#contact">Start a project</a>
           <div className="footer-socials">
-<<<<<<< HEAD
             <a href="https://github.com/csharjeel360-eng" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
-=======
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
             <a href="https://www.linkedin.com/in/sharjeel-tariq-423327242/" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
             <a href="https://www.threads.com/@sharjeelt360" target="_blank" rel="noreferrer" aria-label="Threads">@</a>
             <a href="https://wa.me/923259579107" target="_blank" rel="noreferrer" aria-label="WhatsApp">W</a>

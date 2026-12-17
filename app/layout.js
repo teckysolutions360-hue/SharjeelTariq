@@ -1,6 +1,5 @@
 import "./globals.css";
 import logoImage from "./public/logo.webp";
-<<<<<<< HEAD
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
 const bodyFont = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -10,8 +9,6 @@ const monoFont = JetBrains_Mono({
   weight: ["400", "500"],
   variable: "--font-jetbrains-mono",
 });
-=======
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
 
 const siteUrl = "https://sharjeeltariq.com";
 
@@ -98,10 +95,7 @@ const structuredData = {
         addressLocality: "Rawalpindi",
       },
       sameAs: [
-<<<<<<< HEAD
         "https://github.com/csharjeel360-eng",
-=======
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
         "https://www.linkedin.com/in/sharjeel-tariq-423327242/",
         "https://www.threads.com/@sharjeelt360",
         "https://wa.me/923259579107",
@@ -150,27 +144,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-<<<<<<< HEAD
-=======
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-<<<<<<< HEAD
       <body className={`${bodyFont.variable} ${displayFont.variable} ${monoFont.variable}`}>
         {children}
       </body>
-=======
-      <body>{children}</body>
->>>>>>> e3a64318225089f68ee8bc9489ef1acc415eab7a
     </html>
   );
 }
