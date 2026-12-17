@@ -2539,9 +2539,9 @@ h1, h2, h3, h4 {
 }
 
 body {
-  --font-display: var(--font-space-grotesk), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
   overflow-x: clip;
   background:
     radial-gradient(ellipse at 92% 3%, rgba(189, 122, 44, 0.06), transparent 28rem),
