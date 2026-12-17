@@ -44,9 +44,8 @@ const SUGGESTIONS = [
   "Schedule a meeting.",
 ];
 
-function AssistantText({ content, animated, markdown }) {
+function AssistantText({ content, animated, markdown, messageListRef, shouldAutoScrollRef }) {
   const [visibleContent, setVisibleContent] = useState(() => animated ? "" : content);
-  const visibleTextRef = useRef(null);
 
   useEffect(() => {
     if (!animated) {
@@ -71,17 +70,15 @@ function AssistantText({ content, animated, markdown }) {
   }, [animated, content]);
 
   useEffect(() => {
-    const messageList = visibleTextRef.current?.closest(".assistant-message-list");
-    if (!messageList) return;
-
-    const distanceFromBottom = messageList.scrollHeight - messageList.scrollTop - messageList.clientHeight;
-    if (distanceFromBottom < 80) messageList.scrollTop = messageList.scrollHeight;
-  }, [visibleContent]);
+    const messageList = messageListRef.current;
+    if (messageList && shouldAutoScrollRef.current) {
+      messageList.scrollTop = messageList.scrollHeight;
+    }
+  }, [messageListRef, shouldAutoScrollRef, visibleContent]);
 
   return (
     <>
       <div
-        ref={visibleTextRef}
         className={markdown ? "assistant-markdown" : "assistant-plain-text"}
         aria-hidden={animated}
       >
@@ -389,6 +386,9 @@ export default function PortfolioAssistant() {
   const [activeForm, setActiveForm] = useState("");
   const [notice, setNotice] = useState("");
   const [leadDraft, setLeadDraft] = useState(null);
+  const messageListRef = useRef(null);
+  const shouldAutoScrollRef = useRef(true);
+  const composerInputRef = useRef(null);
   const leadIdempotencyKey = useRef("");
   const meetingIdempotencyKey = useRef("");
 
@@ -401,7 +401,22 @@ export default function PortfolioAssistant() {
   );
 
   useEffect(() => {
+    const messageList = messageListRef.current;
+    if (open && messageList && shouldAutoScrollRef.current) {
+      messageList.scrollTop = messageList.scrollHeight;
+    }
+  }, [activeForm, error, messages, notice, open, sending]);
+
+  useEffect(() => {
+    const textarea = composerInputRef.current;
+    if (!textarea) return;
+    textarea.style.height = "auto";
+    textarea.style.height = `${Math.min(textarea.scrollHeight, 112)}px`;
+  }, [input]);
+
+  useEffect(() => {
     function handleOpenAssistant(event) {
+      shouldAutoScrollRef.current = true;
       setOpen(true);
       if (typeof event.detail?.prompt === "string" && event.detail.prompt) {
         setInput(event.detail.prompt);
@@ -440,6 +455,7 @@ export default function PortfolioAssistant() {
   async function sendMessage(text = input) {
     const message = text.trim();
     if (!message || sending) return;
+    shouldAutoScrollRef.current = true;
     const nextSessionId = sessionId || crypto.randomUUID();
     const previousMessages = messages;
     const userMessage = { role: "user", content: message };
@@ -475,6 +491,33 @@ export default function PortfolioAssistant() {
     } finally {
       setSending(false);
     }
+  }
+
+  function handleMessageListScroll(event) {
+    const messageList = event.currentTarget;
+    shouldAutoScrollRef.current =
+      messageList.scrollHeight - messageList.scrollTop - messageList.clientHeight < 80;
+  }
+
+  function handleComposerKeyDown(event) {
+    if (
+      event.key !== "Enter" ||
+      event.shiftKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229 || event.repeat) return;
+    sendMessage();
+  }
+
+  function toggleAssistant() {
+    if (!open) shouldAutoScrollRef.current = true;
+    setOpen((current) => !current);
   }
 
   async function clearConversation() {
@@ -580,13 +623,20 @@ export default function PortfolioAssistant() {
             <button className="assistant-icon-button" type="button" aria-label="Clear conversation" title="Clear conversation" onClick={clearConversation}>↺</button>
             <button className="assistant-icon-button" type="button" aria-label="Close assistant" onClick={() => setOpen(false)}>×</button>
           </header>
-          <div className="assistant-message-list" aria-live="polite">
+          <div
+            ref={messageListRef}
+            className="assistant-message-list"
+            aria-live="polite"
+            onScroll={handleMessageListScroll}
+          >
             {messages.map((message, index) => (
               <div className={`assistant-message assistant-message-${message.role}`} key={`${index}-${message.content.slice(0, 20)}`}>
                 <AssistantText
                   content={message.content}
                   animated={message.animated}
                   markdown={message.role === "model"}
+                  messageListRef={messageListRef}
+                  shouldAutoScrollRef={shouldAutoScrollRef}
                 />
                 <ProjectCards projects={message.projects} />
                 <InspirationCards search={message.websiteSearch} onStartProject={() => { setLeadDraft(null); setActiveForm("lead"); }} />
@@ -619,11 +669,12 @@ export default function PortfolioAssistant() {
               <DirectContactLinks />
               <form className="assistant-composer" onSubmit={(event) => { event.preventDefault(); sendMessage(); }}>
                 <textarea
+                  ref={composerInputRef}
                   aria-label="Message the web and business assistant"
                   placeholder="Ask about websites, software, or online business..."
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
-                  onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendMessage(); } }}
+                  onKeyDown={handleComposerKeyDown}
                   maxLength={2000}
                   rows={1}
                 />
@@ -641,7 +692,7 @@ export default function PortfolioAssistant() {
         aria-label={open ? "Close AI assistant" : "Open AI assistant"}
         aria-controls="assistant-panel"
         aria-expanded={open}
-        onClick={() => setOpen((current) => !current)}
+        onClick={toggleAssistant}
       >
         {open ? "×" : <><span className="assistant-launcher-spark">✦</span><span>Ask AI</span></>}
       </button>

@@ -2090,8 +2090,10 @@ h1, h2, h3, h4 {
 
 .assistant-composer textarea {
   min-width: 0;
+  min-height: 40px;
   flex: 1 1 calc(100% - 48px);
-  max-height: 90px;
+  max-height: 112px;
+  overflow-y: auto;
   resize: none;
   padding: 10px;
   border: 1px solid var(--line);
@@ -2100,6 +2102,7 @@ h1, h2, h3, h4 {
   color: var(--text);
   font: inherit;
   font-size: 13px;
+  line-height: 1.45;
 }
 
 .assistant-composer textarea:focus {
